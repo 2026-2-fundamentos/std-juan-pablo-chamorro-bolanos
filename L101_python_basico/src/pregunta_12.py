@@ -1,3 +1,9 @@
+import csv
+import gzip
+from collections import defaultdict
+from pathlib import Path
+
+
 def pregunta_12():
     """
     Para cada letra de la primera columna (`letter`), sume todos los valores
@@ -8,5 +14,11 @@ def pregunta_12():
 
         {"A": 177, "B": 187, "C": 114, ...}
     """
-
-    raise NotImplementedError
+    data_path = Path(__file__).resolve().parents[1] / "data" / "data.csv.gz"
+    totals = defaultdict(int)
+    with gzip.open(data_path, mode="rt", encoding="utf-8", newline="") as file:
+        for row in csv.reader(file, delimiter="\t"):
+            letter = row[0]
+            row_sum = sum(int(pair.split(":")[1]) for pair in row[4].split(","))
+            totals[letter] += row_sum
+    return dict(sorted(totals.items()))
