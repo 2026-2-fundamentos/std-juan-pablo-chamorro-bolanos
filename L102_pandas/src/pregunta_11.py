@@ -1,3 +1,7 @@
+from pathlib import Path
+import pandas as pd
+
+
 def pregunta_11():
     """
     En `data/tbl1.tsv`, cada valor de la columna `c0` aparece en varias
@@ -14,5 +18,12 @@ def pregunta_11():
         2    2  a,c,e,f
         ...
     """
-
-    raise NotImplementedError
+    data_path = Path(__file__).resolve().parents[1] / "data" / "tbl1.tsv"
+    df = pd.read_csv(data_path, sep="\t")
+    return (
+        df.groupby("c0")["c4"]
+        .apply(lambda s: ",".join(sorted(s)))
+        .reset_index()
+        .sort_values("c0")
+        .reset_index(drop=True)
+    )

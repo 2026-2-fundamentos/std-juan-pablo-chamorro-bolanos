@@ -1,3 +1,7 @@
+from pathlib import Path
+import pandas as pd
+
+
 def pregunta_10():
     """
     Usando `data/tbl0.tsv`, construya para cada categoría de la columna `c1`
@@ -14,5 +18,11 @@ def pregunta_10():
         C           0:5:6:7:9
         ...
     """
-
-    raise NotImplementedError
+    data_path = Path(__file__).resolve().parents[1] / "data" / "tbl0.tsv"
+    df = pd.read_csv(data_path, sep="\t")
+    series = (
+        df.groupby("c1")["c2"]
+        .apply(lambda s: ":".join(str(v) for v in sorted(s)))
+        .sort_index()
+    )
+    return series.to_frame(name="c2")

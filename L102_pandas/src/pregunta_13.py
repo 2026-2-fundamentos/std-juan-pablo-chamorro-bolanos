@@ -1,3 +1,7 @@
+from pathlib import Path
+import pandas as pd
+
+
 def pregunta_13():
     """
     Combine las tablas `data/tbl0.tsv` y `data/tbl2.tsv` usando la columna
@@ -14,5 +18,8 @@ def pregunta_13():
         C     81
         ...
     """
-
-    raise NotImplementedError
+    data_dir = Path(__file__).resolve().parents[1] / "data"
+    tbl0 = pd.read_csv(data_dir / "tbl0.tsv", sep="\t")
+    tbl2 = pd.read_csv(data_dir / "tbl2.tsv", sep="\t")
+    merged = tbl0.merge(tbl2, on="c0")
+    return merged.groupby("c1")["c5b"].sum().sort_index()

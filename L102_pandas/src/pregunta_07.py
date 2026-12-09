@@ -1,3 +1,7 @@
+from pathlib import Path
+import pandas as pd
+
+
 def pregunta_07():
     """
     Usando `data/tbl0.tsv`, sume los valores de la columna `c2` para cada
@@ -12,5 +16,6 @@ def pregunta_07():
         C    27
         ...
     """
-
-    raise NotImplementedError
+    data_path = Path(__file__).resolve().parents[1] / "data" / "tbl0.tsv"
+    df = pd.read_csv(data_path, sep="\t")
+    return df.groupby("c1")["c2"].sum().sort_index()
